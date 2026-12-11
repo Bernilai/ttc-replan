@@ -1,0 +1,13 @@
+name: sensitivity_horizon
+phase: sensitivity_horizon
+label: prediction_horizon_sensitivity
+kind: sensitivity_horizon
+scenario: corridor-hard
+mode: ET
+taus: [0.3, 0.6, 1.0, 1.5, 2.5, 4.0]
+horizons_s: [3.0, 6.0, 9.0]
+seeds:
+  file: configs/seeds_h4_main.txt
+  n: 100
+simulation_config: configs/config.yaml
+output_prefix: sensitivity_horizon

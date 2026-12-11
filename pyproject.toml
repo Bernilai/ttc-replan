@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ttc-replan"
+version = "0.1.0"
+description = "Closed-loop factorial experiment: TTC-triggered D* Lite replanning vs PER-matched baseline"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "I. D. Bolotov" },
+]
+keywords = [
+  "motion-planning",
+  "D-star-Lite",
+  "time-to-collision",
+  "event-triggered",
+  "replanning",
+  "closed-loop",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = [
+  "numpy==2.5.5",
+  "pyyaml==6.0.4",
+  "pandas==3.1.2",
+  "matplotlib==3.11.2",
+  "scipy==1.18.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[tool.setuptools.packages.find]
+where = ["code"]
+include = ["ttc_replan*"]
+
+[tool.pytest.ini_options]
+testpaths = ["code/tests"]
+pythonpath = ["code"]
+addopts = "-q"

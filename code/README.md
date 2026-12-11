@@ -1,0 +1,36 @@
+# ttc_replan (каталог `code/`)
+
+Python-пакет замкнутого эксперимента по перепланированию D\* Lite по
+порогу TTC: сравнение событийной политики (ET) с периодической базовой
+линией PER-matched и config-driven протоколы воспроизведения.
+
+Путь импорта: `ttc_replan`. Каталог в репозитории: `code/`.
+
+Документация на уровне репозитория:
+
+| Документ | Содержание |
+|----------|------------|
+| [`../docs/USAGE.md`](../docs/USAGE.md) | CLI, протоколы, конфиги |
+| [`../docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md) | Модули и поток данных |
+
+## Установка
+
+Из корня репозитория:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m pip install -e ".[dev]"
+```
+
+## Запуск
+
+```powershell
+python -m pytest -q
+python run_all.py --list
+python run_all.py --smoke --workers 2
+python run_all.py
+```
+
+Результаты записываются в `results/<run_id>/` (каталог в `.gitignore`).
+
+Лицензия — корневой [`LICENSE`](../LICENSE) (MIT).

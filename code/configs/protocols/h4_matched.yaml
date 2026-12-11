@@ -1,0 +1,22 @@
+name: h4_matched
+phase: h4_matched
+label: h4_matched_cells
+kind: matching
+band: [0.95, 1.05]
+max_corrections: 2
+scenarios: [open-crossing, maze-office, corridor-hard]
+taus: [0.3, 0.6, 1.0, 1.5, 2.5, 4.0]
+seeds:
+  calibration_file: configs/seeds_h4_calibration.txt
+  validation_file: configs/seeds_h4_validation.txt
+  transfer_file: configs/seeds_h4_transfer.txt
+  main_file: configs/seeds_h4_main.txt
+  n_calibration: 30
+  n_validation: 30
+  n_transfer: 50
+  n_main: 100
+simulation_config: configs/config.yaml
+bootstrap_samples: 2000
+# Frozen RNG salt (do not change — bootstrap stream id).
+bootstrap_generator: ttc-replan-v2.2:bootstrap:0
+output_prefix: h4_matched

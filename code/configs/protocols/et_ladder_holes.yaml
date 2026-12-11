@@ -1,0 +1,15 @@
+name: et_ladder_holes
+phase: et_ladder_holes
+label: et_ladder_holes_descriptive
+kind: et_grid
+cells:
+  - {scenario: maze-office, tau: 1.0}
+  - {scenario: open-crossing, tau: 0.3}
+  - {scenario: open-crossing, tau: 0.6}
+  - {scenario: open-crossing, tau: 1.0}
+seeds:
+  file: configs/seeds_main.txt
+  n: 100
+  sha256: 040c581e356204381ba1836c5ee437f0f262781106b3f4f4ecc57d0837a56667
+simulation_config: configs/config.yaml
+output_prefix: et_ladder_holes

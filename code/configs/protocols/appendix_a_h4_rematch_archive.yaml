@@ -1,0 +1,12 @@
+name: appendix_a_h4_rematch_archive
+phase: appendix_a_h4_rematch_archive
+label: appendix_a_rematch_failed_archive
+kind: matching_archive
+status: permanently_unstable
+note: >
+  Archive pointer for App. A seven-cell rematch (0/7 matched_claim).
+  Active re-run uses protocols/appendix_a_h4_rematch.yaml; this file documents freeze.
+band: [0.95, 1.05]
+active_protocol: appendix_a_h4_rematch
+run_by_default: false
+output_prefix: appendix_a_h4_rematch_archive

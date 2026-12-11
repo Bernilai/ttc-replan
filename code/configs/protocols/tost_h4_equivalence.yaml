@@ -1,0 +1,22 @@
+name: tost_h4_equivalence
+phase: tost_h4_equivalence
+label: diagnostic_tost_h4_equivalence
+kind: tost
+delta_c: 0.08
+delta_r: 2.0
+bootstrap_samples: 10000
+bootstrap_seed: 20261209
+# Cells filled after an h4_matched run (pass --matching-run).
+matched_cells:
+  - {scenario: open-crossing, tau: 0.3}
+  - {scenario: open-crossing, tau: 0.6}
+  - {scenario: open-crossing, tau: 2.5}
+  - {scenario: open-crossing, tau: 4.0}
+  - {scenario: maze-office, tau: 0.3}
+  - {scenario: maze-office, tau: 1.0}
+  - {scenario: maze-office, tau: 1.5}
+  - {scenario: maze-office, tau: 2.5}
+  - {scenario: maze-office, tau: 4.0}
+  - {scenario: corridor-hard, tau: 0.3}
+  - {scenario: corridor-hard, tau: 2.5}
+output_prefix: tost_h4_equivalence

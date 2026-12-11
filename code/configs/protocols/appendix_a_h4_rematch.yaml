@@ -1,0 +1,29 @@
+name: appendix_a_h4_rematch
+phase: appendix_a_h4_rematch
+label: appendix_a_seven_cell_rematch
+kind: matching
+band: [0.95, 1.05]
+max_corrections: 2
+# Seven cells that failed the primary H4 matching wave.
+cells:
+  - {scenario: open-crossing, tau: 1.0}
+  - {scenario: open-crossing, tau: 1.5}
+  - {scenario: maze-office, tau: 0.6}
+  - {scenario: corridor-hard, tau: 0.6}
+  - {scenario: corridor-hard, tau: 1.0}
+  - {scenario: corridor-hard, tau: 1.5}
+  - {scenario: corridor-hard, tau: 4.0}
+seeds:
+  calibration_file: configs/seeds_h4_rematch_calibration.txt
+  validation_file: configs/seeds_h4_rematch_validation.txt
+  transfer_file: configs/seeds_h4_rematch_transfer.txt
+  main_file: configs/seeds_h4_main.txt
+  n_calibration: 30
+  n_validation: 30
+  n_transfer: 50
+  n_main: 100
+simulation_config: configs/config.yaml
+bootstrap_samples: 2000
+# Frozen RNG salt (do not change — bootstrap stream id).
+bootstrap_generator: ttc-replan-v3-h4p:bootstrap:0
+output_prefix: appendix_a_h4_rematch

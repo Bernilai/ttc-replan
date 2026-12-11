@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "ttc-replan: TTC-Triggered Replanning with D* Lite"
+authors:
+  - family-names: Bolotov
+    given-names: I. D.
+    alias: "И. Д. Болотов"
+date-released: "2026-12-10"
+version: "0.1.0"
+license: MIT
+type: software
+abstract: >-
+  Closed-loop factorial experiment on the effect of the TTC
+  replanning threshold τ on collision rate and D* Lite compute load under
+  dynamic obstacles, with a PER-matched periodic baseline. Working code
+  lives under code/ (import path: ttc_replan).

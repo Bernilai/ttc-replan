@@ -1,0 +1,19 @@
+name: appendix_d_dense_tau
+phase: appendix_d_dense_tau
+label: appendix_d_h1prime_dense_tau
+kind: dense_tau
+scenario: corridor-hard
+mode: ET
+taus: [0.5, 0.8, 1.0, 1.2, 1.5, 2.0, 2.5, 3.0, 4.0]
+seeds:
+  file: configs/seeds_main.txt
+  n: 100
+  sha256: 040c581e356204381ba1836c5ee437f0f262781106b3f4f4ecc57d0837a56667
+simulation_config: configs/config.yaml
+analysis:
+  knee_rule_a: false
+  knee_rule_b: false
+  h1prime_models: true
+  replaces_primary_h1: false
+  relabels_appendix_c: false
+output_prefix: appendix_d_dense_tau

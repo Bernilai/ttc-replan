@@ -1,0 +1,82 @@
+schema_version: 1
+scenario_set: ttc-replan-v2
+status: frozen-after-pilot-qualification
+frozen_at_utc: "2026-12-07T13:50:48Z"
+canonical_run_allowed: true
+canonical_run_blocker: >-
+  Cleared for C/V only after the clean pre-matching commit. Do not edit
+  scenario geometry or matching code during calibration, validation, or main.
+source:
+  implementation: src/scenarios.py
+  implementation_sha256: 9771b11dad8239a181c5ae5e492053d5aa458a74b29deeb6297b4d7c16d1342a
+  config: configs/config.yaml
+  config_sha256: 1219511ae20e7e919b8e85bdfbee86a0e6289ed2fba847902b7cd1af710a3202
+qualification:
+  command: python -m src.qualify_scenarios --max-episode-wall-s 20
+  pilot_seeds: configs/seeds_pilot.txt
+  pilot_seeds_sha256: 65e0cf0345e689777840161c9770b1324770ccb79cd099fdc1bc7f7a4a2db449
+  result: results/pilot_qualification_v2.json
+  result_sha256: ce029ce9402f1cb2ddcb05148fc25744274d7dd40e219900cbb25c6d858aaf9a
+  all_qualified: true
+  note: Pilot seeds are reserved and must remain disjoint from C/V/M.
+scenarios:
+  - id: open-crossing
+    builder: open_scenario
+    difficulty: easy-medium
+    role: development
+    inherited_from_v1: open
+    map_cells: [44, 30]
+    start_cell: [2, 14]
+    goal_cell: [41, 14]
+    dynamic_geometry: three vertical patrols at columns 13, 22, and 31
+    qualification:
+      finite_ttc_episode_rate: 1.0
+      triggered_episode_rate: 1.0
+      trigger_tick_fraction: 0.28313627878033604
+      no_replan_collision_rate: 0.7
+  - id: maze-office
+    builder: maze_scenario
+    difficulty: medium
+    role: development
+    inherited_from_v1: maze
+    map_cells: [46, 32]
+    start_cell: [3, 27]
+    goal_cell: [42, 3]
+    dynamic_geometry: two route-crossing room patrols among office partitions
+    qualification:
+      finite_ttc_episode_rate: 1.0
+      triggered_episode_rate: 1.0
+      trigger_tick_fraction: 0.2649066909421939
+      no_replan_collision_rate: 0.9
+  - id: corridor-hard
+    builder: corridor_scenario
+    difficulty: hard
+    role: development
+    inherited_from_v1: corridor
+    map_cells: [44, 18]
+    start_cell: [2, 8]
+    goal_cell: [41, 8]
+    dynamic_geometry: full-width vertical patrol at column 22 in a four-cell corridor
+    qualification:
+      finite_ttc_episode_rate: 1.0
+      triggered_episode_rate: 1.0
+      trigger_tick_fraction: 0.12464589235127478
+      no_replan_collision_rate: 0.6
+  - id: heldout-intersection-cut-in
+    builder: heldout_intersection_cut_in_scenario
+    difficulty: held-out
+    role: held-out
+    inherited_from_v1: null
+    map_cells: [48, 32]
+    start_cell: [2, 15]
+    goal_cell: [45, 15]
+    dynamic_geometry: side-street obstacle diagonally merges into the eastbound route
+    qualification:
+      finite_ttc_episode_rate: 1.0
+      triggered_episode_rate: 1.0
+      trigger_tick_fraction: 0.15664018161180476
+      no_replan_collision_rate: 0.8
+v1_aliases:
+  open: open-crossing
+  maze: maze-office
+  corridor: corridor-hard

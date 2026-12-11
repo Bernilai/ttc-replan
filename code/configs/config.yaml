@@ -1,0 +1,43 @@
+# Closed-loop TTC-trigger experiment configuration.
+grid:
+  cell_size_m: 0.5
+  connectivity: 8
+
+agent:
+  speed_mps: 1.0
+  footprint_radius_m: 0.25
+  goal_tolerance_m: 0.25
+
+simulation:
+  perception_hz: 10
+  prediction_horizon_s: 6.0
+  prediction_dt_s: 0.1
+  t_max_s: 60.0
+  closing_speed_epsilon_mps: 0.001
+
+tau_levels: [0.3, 0.6, 1.0, 1.5, 2.5, 4.0]
+scenarios:
+  - open-crossing
+  - maze-office
+  - corridor-hard
+  - heldout-intersection-cut-in
+
+seeds:
+  calibration_file: configs/seeds_calibration.txt
+  validation_file: configs/seeds_validation.txt
+  main_file: configs/seeds_main.txt
+  n_calibration: 30
+  n_validation: 30
+  n_main: 100
+
+matching:
+  acceptance_min: 0.95
+  acceptance_max: 1.05
+  max_corrections: 2
+  near_zero_rate_hz: 1.0e-9
+  bootstrap_samples: 2000
+  bootstrap_seed: 20261207
+  dispatch_seed: 20261207
+
+connectivity: 8
+results_dir: results

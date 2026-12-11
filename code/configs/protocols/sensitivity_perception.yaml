@@ -1,0 +1,16 @@
+name: sensitivity_perception
+phase: sensitivity_perception
+label: perception_rate_sensitivity
+kind: sensitivity_perception
+scenario: corridor-hard
+mode: ET
+taus: [0.3, 0.6, 1.0, 1.5, 2.5, 4.0]
+perception_hz: [5.0, 10.0, 20.0]
+seeds:
+  file: configs/seeds_main.txt
+  n: 100
+frozen_periods: configs/frozen/perception/periods.json
+simulation_config: configs/config.yaml
+# Article table 11 reports ET-only means; PER arms optional via include_per.
+include_per: false
+output_prefix: sensitivity_perception

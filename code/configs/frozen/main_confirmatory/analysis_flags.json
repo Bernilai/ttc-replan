@@ -1,0 +1,250 @@
+{
+  "matching_cycle": 3,
+  "point_ratio_band": [
+    0.95,
+    1.05
+  ],
+  "canonical_confirmatory_rule": "A cell is in the canonical confirmatory ET-vs-PER set only when its matching-wave-3 validation point ratio is inside 0.95-1.05. Match-unstable cells are omitted from that comparison. A cell that failed matching waves 1, 2, and 3 is excluded from primary confirmatory ET-vs-PER safety claims.",
+  "cells": [
+    {
+      "scenario": "open-crossing",
+      "tau": 0.3,
+      "ratio": 0.8934605138781473,
+      "confirmatory": false,
+      "match_unstable": true,
+      "et_per_safety_claim": false,
+      "failed_all_three_cycles": false,
+      "band_accepted": false
+    },
+    {
+      "scenario": "open-crossing",
+      "tau": 0.6,
+      "ratio": 0.9042852733891115,
+      "confirmatory": false,
+      "match_unstable": true,
+      "et_per_safety_claim": false,
+      "failed_all_three_cycles": false,
+      "band_accepted": false
+    },
+    {
+      "scenario": "open-crossing",
+      "tau": 1.0,
+      "ratio": 0.9443618039459872,
+      "confirmatory": false,
+      "match_unstable": true,
+      "et_per_safety_claim": false,
+      "failed_all_three_cycles": false,
+      "band_accepted": false
+    },
+    {
+      "scenario": "open-crossing",
+      "tau": 1.5,
+      "ratio": 0.9924055505186505,
+      "confirmatory": true,
+      "match_unstable": false,
+      "et_per_safety_claim": true,
+      "failed_all_three_cycles": false,
+      "band_accepted": true
+    },
+    {
+      "scenario": "open-crossing",
+      "tau": 2.5,
+      "ratio": 1.003474648635162,
+      "confirmatory": true,
+      "match_unstable": false,
+      "et_per_safety_claim": true,
+      "failed_all_three_cycles": false,
+      "band_accepted": true
+    },
+    {
+      "scenario": "open-crossing",
+      "tau": 4.0,
+      "ratio": 1.018996620868281,
+      "confirmatory": true,
+      "match_unstable": false,
+      "et_per_safety_claim": true,
+      "failed_all_three_cycles": false,
+      "band_accepted": true
+    },
+    {
+      "scenario": "maze-office",
+      "tau": 0.3,
+      "ratio": 1.0061403495167518,
+      "confirmatory": true,
+      "match_unstable": false,
+      "et_per_safety_claim": true,
+      "failed_all_three_cycles": false,
+      "band_accepted": true
+    },
+    {
+      "scenario": "maze-office",
+      "tau": 0.6,
+      "ratio": 0.9708947850762082,
+      "confirmatory": true,
+      "match_unstable": false,
+      "et_per_safety_claim": true,
+      "failed_all_three_cycles": false,
+      "band_accepted": true
+    },
+    {
+      "scenario": "maze-office",
+      "tau": 1.0,
+      "ratio": 1.0549067419839744,
+      "confirmatory": false,
+      "match_unstable": true,
+      "et_per_safety_claim": false,
+      "failed_all_three_cycles": false,
+      "band_accepted": false
+    },
+    {
+      "scenario": "maze-office",
+      "tau": 1.5,
+      "ratio": 1.0325752867911484,
+      "confirmatory": true,
+      "match_unstable": false,
+      "et_per_safety_claim": true,
+      "failed_all_three_cycles": false,
+      "band_accepted": true
+    },
+    {
+      "scenario": "maze-office",
+      "tau": 2.5,
+      "ratio": 1.0322456134356155,
+      "confirmatory": true,
+      "match_unstable": false,
+      "et_per_safety_claim": true,
+      "failed_all_three_cycles": false,
+      "band_accepted": true
+    },
+    {
+      "scenario": "maze-office",
+      "tau": 4.0,
+      "ratio": 1.0403195331302624,
+      "confirmatory": true,
+      "match_unstable": false,
+      "et_per_safety_claim": true,
+      "failed_all_three_cycles": false,
+      "band_accepted": true
+    },
+    {
+      "scenario": "corridor-hard",
+      "tau": 0.3,
+      "ratio": 0.9786305799750905,
+      "confirmatory": true,
+      "match_unstable": false,
+      "et_per_safety_claim": true,
+      "failed_all_three_cycles": false,
+      "band_accepted": true
+    },
+    {
+      "scenario": "corridor-hard",
+      "tau": 0.6,
+      "ratio": 0.9936865571580591,
+      "confirmatory": true,
+      "match_unstable": false,
+      "et_per_safety_claim": true,
+      "failed_all_three_cycles": false,
+      "band_accepted": true
+    },
+    {
+      "scenario": "corridor-hard",
+      "tau": 1.0,
+      "ratio": 0.959937857482311,
+      "confirmatory": true,
+      "match_unstable": false,
+      "et_per_safety_claim": true,
+      "failed_all_three_cycles": false,
+      "band_accepted": true
+    },
+    {
+      "scenario": "corridor-hard",
+      "tau": 1.5,
+      "ratio": 0.9776344007517354,
+      "confirmatory": true,
+      "match_unstable": false,
+      "et_per_safety_claim": true,
+      "failed_all_three_cycles": false,
+      "band_accepted": true
+    },
+    {
+      "scenario": "corridor-hard",
+      "tau": 2.5,
+      "ratio": 1.0356397426733381,
+      "confirmatory": true,
+      "match_unstable": false,
+      "et_per_safety_claim": true,
+      "failed_all_three_cycles": false,
+      "band_accepted": true
+    },
+    {
+      "scenario": "corridor-hard",
+      "tau": 4.0,
+      "ratio": 0.9970727269152024,
+      "confirmatory": true,
+      "match_unstable": false,
+      "et_per_safety_claim": true,
+      "failed_all_three_cycles": false,
+      "band_accepted": true
+    },
+    {
+      "scenario": "heldout-intersection-cut-in",
+      "tau": 0.3,
+      "ratio": 1.1146327584268731,
+      "confirmatory": false,
+      "match_unstable": true,
+      "et_per_safety_claim": false,
+      "failed_all_three_cycles": true,
+      "band_accepted": false
+    },
+    {
+      "scenario": "heldout-intersection-cut-in",
+      "tau": 0.6,
+      "ratio": 1.2433109859060751,
+      "confirmatory": false,
+      "match_unstable": true,
+      "et_per_safety_claim": false,
+      "failed_all_three_cycles": true,
+      "band_accepted": false
+    },
+    {
+      "scenario": "heldout-intersection-cut-in",
+      "tau": 1.0,
+      "ratio": 1.1840654259990067,
+      "confirmatory": false,
+      "match_unstable": true,
+      "et_per_safety_claim": false,
+      "failed_all_three_cycles": true,
+      "band_accepted": false
+    },
+    {
+      "scenario": "heldout-intersection-cut-in",
+      "tau": 1.5,
+      "ratio": 1.2500486695506128,
+      "confirmatory": false,
+      "match_unstable": true,
+      "et_per_safety_claim": false,
+      "failed_all_three_cycles": true,
+      "band_accepted": false
+    },
+    {
+      "scenario": "heldout-intersection-cut-in",
+      "tau": 2.5,
+      "ratio": 1.153414271650308,
+      "confirmatory": false,
+      "match_unstable": true,
+      "et_per_safety_claim": false,
+      "failed_all_three_cycles": true,
+      "band_accepted": false
+    },
+    {
+      "scenario": "heldout-intersection-cut-in",
+      "tau": 4.0,
+      "ratio": 1.1145295349048177,
+      "confirmatory": false,
+      "match_unstable": true,
+      "et_per_safety_claim": false,
+      "failed_all_three_cycles": true,
+      "band_accepted": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+name: ablation_clearance
+phase: ablation_clearance
+label: clearance_delta_ablation
+kind: ablation_clearance
+scenario: corridor-hard
+deltas_m: [0.05, 0.10, 0.25, 0.50, 1.00]
+c_min_m: 0.0
+seeds:
+  file: configs/seeds_main.txt
+  take: prefix
+  n: 50
+simulation_config: configs/config.yaml
+output_prefix: ablation_clearance

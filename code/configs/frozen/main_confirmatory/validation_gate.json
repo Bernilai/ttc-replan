@@ -1,0 +1,193 @@
+{
+  "generated_at_utc": "2026-12-07T14:30:23.335562+00:00",
+  "matching_cycle": 3,
+  "accepted": false,
+  "required_for_main": true,
+  "acceptance_band": [
+    0.95,
+    1.05
+  ],
+  "failed_pairs": [
+    {
+      "scenario": "open-crossing",
+      "tau": 0.3
+    },
+    {
+      "scenario": "open-crossing",
+      "tau": 0.6
+    },
+    {
+      "scenario": "open-crossing",
+      "tau": 1.0
+    },
+    {
+      "scenario": "maze-office",
+      "tau": 1.0
+    },
+    {
+      "scenario": "heldout-intersection-cut-in",
+      "tau": 0.3
+    },
+    {
+      "scenario": "heldout-intersection-cut-in",
+      "tau": 0.6
+    },
+    {
+      "scenario": "heldout-intersection-cut-in",
+      "tau": 1.0
+    },
+    {
+      "scenario": "heldout-intersection-cut-in",
+      "tau": 1.5
+    },
+    {
+      "scenario": "heldout-intersection-cut-in",
+      "tau": 2.5
+    },
+    {
+      "scenario": "heldout-intersection-cut-in",
+      "tau": 4.0
+    }
+  ],
+  "n_pairs": 24,
+  "n_passed": 14,
+  "restricted_main": {
+    "cleared": false,
+    "full_main_cleared": false,
+    "protocol_redesign_required": false,
+    "n_pairs": 24,
+    "n_passed": 14,
+    "min_passed_for_restricted_main": 18,
+    "development_scenarios": [
+      "open-crossing",
+      "maze-office",
+      "corridor-hard"
+    ],
+    "development_scenarios_fully_passed": false,
+    "confirmatory_pairs": [
+      {
+        "scenario": "open-crossing",
+        "tau": 1.5,
+        "ratio": 0.9924055505186505
+      },
+      {
+        "scenario": "open-crossing",
+        "tau": 2.5,
+        "ratio": 1.003474648635162
+      },
+      {
+        "scenario": "open-crossing",
+        "tau": 4.0,
+        "ratio": 1.018996620868281
+      },
+      {
+        "scenario": "maze-office",
+        "tau": 0.3,
+        "ratio": 1.0061403495167518
+      },
+      {
+        "scenario": "maze-office",
+        "tau": 0.6,
+        "ratio": 0.9708947850762082
+      },
+      {
+        "scenario": "maze-office",
+        "tau": 1.5,
+        "ratio": 1.0325752867911484
+      },
+      {
+        "scenario": "maze-office",
+        "tau": 2.5,
+        "ratio": 1.0322456134356155
+      },
+      {
+        "scenario": "maze-office",
+        "tau": 4.0,
+        "ratio": 1.0403195331302624
+      },
+      {
+        "scenario": "corridor-hard",
+        "tau": 0.3,
+        "ratio": 0.9786305799750905
+      },
+      {
+        "scenario": "corridor-hard",
+        "tau": 0.6,
+        "ratio": 0.9936865571580591
+      },
+      {
+        "scenario": "corridor-hard",
+        "tau": 1.0,
+        "ratio": 0.959937857482311
+      },
+      {
+        "scenario": "corridor-hard",
+        "tau": 1.5,
+        "ratio": 0.9776344007517354
+      },
+      {
+        "scenario": "corridor-hard",
+        "tau": 2.5,
+        "ratio": 1.0356397426733381
+      },
+      {
+        "scenario": "corridor-hard",
+        "tau": 4.0,
+        "ratio": 0.9970727269152024
+      }
+    ],
+    "excluded_pairs": [
+      {
+        "scenario": "open-crossing",
+        "tau": 0.3,
+        "ratio": 0.8934605138781473
+      },
+      {
+        "scenario": "open-crossing",
+        "tau": 0.6,
+        "ratio": 0.9042852733891115
+      },
+      {
+        "scenario": "open-crossing",
+        "tau": 1.0,
+        "ratio": 0.9443618039459872
+      },
+      {
+        "scenario": "maze-office",
+        "tau": 1.0,
+        "ratio": 1.0549067419839744
+      },
+      {
+        "scenario": "heldout-intersection-cut-in",
+        "tau": 0.3,
+        "ratio": 1.1146327584268731
+      },
+      {
+        "scenario": "heldout-intersection-cut-in",
+        "tau": 0.6,
+        "ratio": 1.2433109859060751
+      },
+      {
+        "scenario": "heldout-intersection-cut-in",
+        "tau": 1.0,
+        "ratio": 1.1840654259990067
+      },
+      {
+        "scenario": "heldout-intersection-cut-in",
+        "tau": 1.5,
+        "ratio": 1.2500486695506128
+      },
+      {
+        "scenario": "heldout-intersection-cut-in",
+        "tau": 2.5,
+        "ratio": 1.153414271650308
+      },
+      {
+        "scenario": "heldout-intersection-cut-in",
+        "tau": 4.0,
+        "ratio": 1.1145295349048177
+      }
+    ],
+    "rule": "Restricted main requires at least 18 matching-wave-3 point-ratio passes, or every development scenario inside 0.95-1.05 at every tau. Confirmatory cells are the passes. Fewer than half the cells requires a protocol redesign. The band is not widened."
+  }
+}

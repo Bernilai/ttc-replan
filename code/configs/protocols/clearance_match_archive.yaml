@@ -1,0 +1,19 @@
+name: clearance_match_archive
+phase: clearance_match_archive
+label: clearance_per_matched_failed_archive
+kind: matching_archive
+status: permanently_unstable
+band: [0.95, 1.05]
+note: >
+  Archive profile for Δclearance PER-matched attempt.
+  Validation failed (rho_V ~ 5); T/M not started; block_lifted=false.
+  Slim does not re-run this failed family by default.
+scenario: corridor-hard
+seeds:
+  calibration_file: configs/seeds_clearance_match_calibration.txt
+  validation_file: configs/seeds_clearance_match_validation.txt
+  transfer_file: configs/seeds_clearance_match_transfer.txt
+  main_file: configs/seeds_clearance_match_main.txt
+simulation_config: configs/config.yaml
+output_prefix: clearance_match_archive
+run_by_default: false

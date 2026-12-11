@@ -1,0 +1,7 @@
+name: qualitative_maps
+phase: qualitative_maps
+label: qualitative_scenario_maps
+kind: qualitative
+scenarios: [open-crossing, maze-office, corridor-hard]
+seed: 0
+output_prefix: figures_qualitative
