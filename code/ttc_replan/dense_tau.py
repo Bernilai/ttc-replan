@@ -227,6 +227,7 @@ def run_protocol(
     *,
     workers: int = 1,
     smoke: bool = False,
+    allow_seed_sha_mismatch: bool = False,
 ) -> Path:
     raw_config, _ = load_config(
         spec.resolve(spec.raw.get("simulation_config", "configs/config.yaml"))
@@ -236,14 +237,32 @@ def run_protocol(
     if smoke:
         seeds = seeds[:2]
     expected_sha = None
+    seed_sha_mismatch_allowed = False
+    seed_sha_matches_yaml = True
+    actual_seed_sha = sha256_file(seed_path) if not smoke else None
+    freeze_id = spec.raw.get("freeze_id")
+    historical_seed_replay = bool(spec.raw.get("historical_seed_replay", False))
     if isinstance(spec.raw.get("seeds"), Mapping):
         expected_sha = spec.raw["seeds"].get("sha256")
     if expected_sha and not smoke:
-        actual = sha256_file(seed_path)
-        if actual.lower() != str(expected_sha).lower():
-            raise SystemExit(
-                f"Seed SHA mismatch for {seed_path}: {actual} != {expected_sha}"
+        actual = actual_seed_sha or sha256_file(seed_path)
+        seed_sha_matches_yaml = actual.lower() == str(expected_sha).lower()
+        if not seed_sha_matches_yaml:
+            if not allow_seed_sha_mismatch:
+                raise SystemExit(
+                    f"Seed SHA mismatch for {seed_path}: {actual} != {expected_sha}"
+                )
+            seed_sha_mismatch_allowed = True
+            print(
+                "WARNING: proceeding with --allow-seed-sha-mismatch; "
+                f"actual={actual} expected={expected_sha}. "
+                "This is NOT a bit-identical historical seed replay. "
+                "Prefer updating protocol YAML under an explicit freeze manifest.",
+                flush=True,
             )
+    # Matching YAML under freeze_20261213 still does NOT restore hist 040c581e….
+    if freeze_id and not historical_seed_replay:
+        historical_seed_replay = False
 
     cells = _cells_from_spec(spec)
     if smoke:
@@ -307,7 +326,16 @@ def run_protocol(
             "label": spec.label,
             "protocol_sha256": sha256_file(spec.path),
             "seed_file": str(seed_path.relative_to(ROOT)).replace("\\", "/"),
-            "seed_file_sha256": sha256_file(seed_path),
+            "seed_file_sha256": actual_seed_sha or sha256_file(seed_path),
+            "seed_sha256_expected_in_yaml": (
+                str(expected_sha) if expected_sha is not None else None
+            ),
+            "seed_sha_matches_yaml": bool(seed_sha_matches_yaml),
+            "seed_sha_mismatch_allowed": bool(seed_sha_mismatch_allowed),
+            # Honest under freeze_20261213: YAML now tracks current seeds_main,
+            # but that is a NEW freeze — not restoration of hist 040c581e….
+            "bit_identical_historical_seed_replay": bool(historical_seed_replay),
+            "freeze_id": freeze_id,
             "n_episodes": len(rows),
             "smoke": smoke,
             "analysis": {
@@ -339,8 +367,22 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument(
+        "--allow-seed-sha-mismatch",
+        action="store_true",
+        help=(
+            "Proceed when seeds file SHA != protocol YAML expectation. "
+            "For documented SHA verdict C only; does not rewrite YAML. "
+            "Result is not a bit-identical historical replay."
+        ),
+    )
     args = parser.parse_args(argv)
-    run_protocol(load_protocol(args.protocol), workers=max(1, args.workers), smoke=args.smoke)
+    run_protocol(
+        load_protocol(args.protocol),
+        workers=max(1, args.workers),
+        smoke=args.smoke,
+        allow_seed_sha_mismatch=bool(args.allow_seed_sha_mismatch),
+    )
     return 0
 
 

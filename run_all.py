@@ -47,8 +47,9 @@ BLOCKS: list[dict[str, object]] = [
                 sys.executable,
                 "-m",
                 "ttc_replan.experiment",
+                "--full",
                 "--phase",
-                "all",
+                "main",
                 "--matching-cycle",
                 "3",
                 "--main-confirmatory",
@@ -56,7 +57,10 @@ BLOCKS: list[dict[str, object]] = [
                 "{workers}",
             ]
         ],
-        "notes": "Frozen periods in configs/frozen/main_confirmatory/.",
+        "notes": (
+            "Frozen periods in configs/frozen/main_confirmatory/. "
+            "Requires --full --phase main (guard in experiment.py)."
+        ),
     },
     {
         "id": "h4_matched",

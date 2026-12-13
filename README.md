@@ -78,10 +78,10 @@ horizon → clearance → qualitative. После H4 каталог matching-run
 подставляется автоматически. Отдельный блок:
 `python run_all.py --block <id>`.
 
-Вместе с научным прогоном фиксируют версию Python, вывод `pip freeze`
-(или окружение из `environment.yml`), коммит git, сиды и протоколы из
-`code/configs/`, а также каталог `code/results/<run_id>/` с
-`run_manifest.json`.
+**Freeze, seed-файлы, CSV/манифесты, CLI confirmatory/H4 и пересчёт таблиц
+без ре-сима** — в [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
+Кратко: канон freeze 2026-12-13; эпизоды в `code/results/`; копии для ревью в
+`artifacts_teacher_review/`.
 
 ## Структура репозитория
 

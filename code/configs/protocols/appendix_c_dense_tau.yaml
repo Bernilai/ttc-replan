@@ -8,6 +8,8 @@ taus: [0.5, 0.8, 1.0, 1.2, 1.5, 2.0, 2.5, 3.0, 4.0]
 seeds:
   file: configs/seeds_h4_main.txt
   n: 100
+  # Freeze 2026-12-13: pin current seeds_h4_main (App. C uses H4-main, not seeds_main).
+  sha256: d72f55700ca9b8708a09a8fcee33a88f25b8c1901e55ce7544c2f361d5a10b25
 simulation_config: configs/config.yaml
 analysis:
   knee_rule_a: true
@@ -16,3 +18,5 @@ analysis:
   replaces_primary_h1: false
   overturns_coarse_h3: false
 output_prefix: appendix_c_dense_tau
+freeze_id: freeze_20261213_seeds_main_4eb17218
+historical_seed_replay: false

@@ -8,7 +8,10 @@ taus: [0.5, 0.8, 1.0, 1.2, 1.5, 2.0, 2.5, 3.0, 4.0]
 seeds:
   file: configs/seeds_main.txt
   n: 100
-  sha256: 040c581e356204381ba1836c5ee437f0f262781106b3f4f4ecc57d0837a56667
+  # Freeze 2026-12-13: canon = current seeds_main on disk.
+  # NOT a restoration of historical SHA 040c581e…56667 (file not recovered).
+  # See artifacts_teacher_review/manifests/FREEZE_20261213.md
+  sha256: 4eb17218706c2ec7b60662604399380dada45ea3c0e1739a2305aa6acd5254de
 simulation_config: configs/config.yaml
 analysis:
   knee_rule_a: false
@@ -17,3 +20,5 @@ analysis:
   replaces_primary_h1: false
   relabels_appendix_c: false
 output_prefix: appendix_d_dense_tau
+freeze_id: freeze_20261213_seeds_main_4eb17218
+historical_seed_replay: false
