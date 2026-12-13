@@ -14,24 +14,6 @@ confirmatory / perception — не сами списки seed.
 | H4 / прил. C | `code/configs/seeds_h4_*.txt` | matching H4 и exploratory dense-τ App. C |
 | Калибровка / validation | `code/configs/seeds_*.txt`, wave2/wave3 | периоды PER и gate |
 
-## SHA pins (freeze 2026-12-13)
-
-| Файл | sha256 (полный) | Где закреплён |
-|------|-----------------|---------------|
-| `configs/seeds_main.txt` | `4eb17218706c2ec7b60662604399380dada45ea3c0e1739a2305aa6acd5254de` | `appendix_d_dense_tau.yaml`, `et_ladder_holes.yaml` |
-| `configs/seeds_h4_main.txt` | `d72f55700ca9b8708a09a8fcee33a88f25b8c1901e55ce7544c2f361d5a10b25` | `appendix_c_dense_tau.yaml` |
-
-`freeze_id`: `freeze_20261213_seeds_main_4eb17218`.  
-Это **новый** канон на текущих файлах диска, не восстановление исторического
-SHA `040c581e…` (`historical_seed_replay: false` в dense-τ YAML).
-
-Проверка (PowerShell, из корня репозитория):
-
-```powershell
-Get-FileHash code\configs\seeds_main.txt -Algorithm SHA256
-Get-FileHash code\configs\seeds_h4_main.txt -Algorithm SHA256
-```
-
 ## Freeze-артефакты здесь
 
 | Путь | Содержимое |

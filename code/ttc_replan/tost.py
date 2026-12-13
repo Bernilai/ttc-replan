@@ -27,12 +27,29 @@ def _is_true(value: Any) -> bool:
     return text in {"1", "true", "yes"}
 
 
-def load_paired_episodes(path: Path) -> tuple[list[float], list[float], list[float], list[float]]:
-    """Return (et_collision, per_collision, et_replans, per_replans) aligned by seed."""
+def load_paired_episodes(
+    path: Path,
+    *,
+    scenario: str | None = None,
+    tau: float | None = None,
+) -> tuple[list[float], list[float], list[float], list[float]]:
+    """Return (et_collision, per_collision, et_replans, per_replans) aligned by seed.
+
+    Optional ``scenario`` / ``tau`` filter a run-level aggregated ``episodes.csv``
+    down to one matched cell (batch M / main only).
+    """
 
     rows = list(csv.DictReader(path.open(encoding="utf-8")))
     by_seed: dict[int, dict[str, dict[str, Any]]] = {}
     for row in rows:
+        if scenario is not None and str(row.get("scenario") or "") != str(scenario):
+            continue
+        if tau is not None:
+            try:
+                if abs(float(row.get("tau") or "nan") - float(tau)) > 1e-9:
+                    continue
+            except (TypeError, ValueError):
+                continue
         batch = str(row.get("batch") or "M")
         if batch not in {"M", "main", ""}:
             continue
@@ -58,7 +75,8 @@ def load_paired_episodes(path: Path) -> tuple[list[float], list[float], list[flo
         et_r.append(float(pair["ET"]["n_replans"]))
         per_r.append(float(pair["PER"]["n_replans"]))
     if not et_c:
-        raise ValueError(f"No paired ET/PER seeds in {path}")
+        detail = f"scenario={scenario!r} tau={tau!r} " if scenario is not None or tau is not None else ""
+        raise ValueError(f"No paired ET/PER seeds in {path} ({detail}batch M)")
     return et_c, per_c, et_r, per_r
 
 
@@ -124,7 +142,9 @@ def run_tost(
     rows_out: list[dict[str, Any]] = []
     coll_scores: list[float] = []
     for scenario, tau, path in cells:
-        et_c, per_c, et_r, per_r = load_paired_episodes(path)
+        et_c, per_c, et_r, per_r = load_paired_episodes(
+            path, scenario=scenario, tau=tau
+        )
         scored = score_cell(
             et_c,
             per_c,
@@ -192,9 +212,56 @@ def run_tost(
     return summary
 
 
-def _discover_cells_from_matching_run(run_dir: Path) -> list[tuple[str, float, Path]]:
-    manifest = json_load(run_dir / "run_manifest.json")
+def _cells_from_matched_list(
+    run_dir: Path, matched_cells: Sequence[Mapping[str, Any]]
+) -> list[tuple[str, float, Path]]:
+    """Resolve matched cells from protocol list + episodes.csv (or per-cell CSVs)."""
+
+    agg = run_dir / "episodes.csv"
     found: list[tuple[str, float, Path]] = []
+    for cell in matched_cells:
+        scenario = str(cell["scenario"])
+        tau = float(cell["tau"])
+        # Prefer run-level aggregate; else cells/<slug>/episodes(_M).csv only.
+        if agg.is_file():
+            found.append((scenario, tau, agg))
+            continue
+        # tau 0.3 → tau03, 1.0 → tau10, 2.5 → tau25, 4.0 → tau40
+        tau_tag = f"{tau:.1f}".replace(".", "")
+        slug = f"{scenario.replace('-', '_')}_tau{tau_tag}"
+        cell_dir = run_dir / "cells" / slug
+        path = cell_dir / "episodes_M.csv"
+        if not path.is_file():
+            path = cell_dir / "episodes.csv"
+        if path.is_file():
+            found.append((scenario, tau, path))
+    return found
+
+
+def _discover_cells_from_matching_run(
+    run_dir: Path,
+    *,
+    matched_cells: Sequence[Mapping[str, Any]] | None = None,
+) -> list[tuple[str, float, Path]]:
+    """Find episode sources for TOST without requiring manifests/tables.
+
+    Preference order:
+    1. Protocol ``matched_cells`` + run-level ``episodes.csv`` (recompute bundle).
+    2. Protocol ``matched_cells`` + ``cells/*/episodes.csv`` only.
+    3. Legacy ``run_manifest.json`` ``matched_claim`` + ``m_dir`` CSVs.
+    """
+
+    run_dir = Path(run_dir)
+    if matched_cells:
+        found = _cells_from_matched_list(run_dir, matched_cells)
+        if found:
+            return found
+
+    manifest_path = run_dir / "run_manifest.json"
+    if not manifest_path.is_file():
+        return []
+    manifest = json_load(manifest_path)
+    found = []
     for cell in manifest.get("cells", []):
         if not cell.get("matched_claim"):
             continue
@@ -219,53 +286,77 @@ def run_protocol(
     spec: ProtocolSpec,
     *,
     matching_run: Path | None = None,
+    out: Path | None = None,
 ) -> Path:
     delta_c = float(spec.raw.get("delta_c", 0.08))
     delta_r = float(spec.raw.get("delta_r", 2.0))
     bootstrap_samples = int(spec.raw.get("bootstrap_samples", 10000))
     bootstrap_seed = int(spec.raw.get("bootstrap_seed", 20261209))
 
+    matched_cells = list(spec.raw.get("matched_cells") or [])
     cells: list[tuple[str, float, Path]] = []
     if matching_run is not None:
-        cells = _discover_cells_from_matching_run(Path(matching_run))
+        cells = _discover_cells_from_matching_run(
+            Path(matching_run), matched_cells=matched_cells
+        )
     else:
         raise SystemExit(
             "TOST needs --matching-run <h4_matched output dir>"
         )
 
     if not cells:
-        raise SystemExit("No matched_claim cells with episode CSVs found for TOST")
+        raise SystemExit(
+            "No matched cells with episode CSVs found for TOST "
+            "(need episodes.csv or cells/*/episodes.csv under --matching-run)"
+        )
 
-    out = new_run_dir(str(spec.raw.get("output_prefix", "tost_h4_equivalence")))
+    if out is not None:
+        out_dir = Path(out)
+        out_dir.mkdir(parents=True, exist_ok=True)
+    else:
+        out_dir = new_run_dir(str(spec.raw.get("output_prefix", "tost_h4_equivalence")))
     summary = run_tost(
         cells,
         delta_c=delta_c,
         delta_r=delta_r,
         bootstrap_samples=bootstrap_samples,
         bootstrap_seed=bootstrap_seed,
-        out_dir=out,
+        out_dir=out_dir,
     )
     write_json(
-        out / "run_manifest.json",
+        out_dir / "run_manifest.json",
         {
             "protocol": spec.name,
             "phase": spec.phase,
             "summary": summary,
             "n_sources": len(cells),
+            "matching_run": str(Path(matching_run).resolve()),
+            "out": str(out_dir.resolve()),
         },
     )
-    (ROOT / "results" / "LATEST_RUN.txt").write_text(str(out) + "\n", encoding="utf-8")
-    return out
+    (ROOT / "results" / "LATEST_RUN.txt").write_text(str(out_dir) + "\n", encoding="utf-8")
+    return out_dir
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--protocol", default="tost_h4_equivalence")
     parser.add_argument("--matching-run", type=Path, default=None)
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=None,
+        help=(
+            "Output directory for tables/summary/manifest "
+            "(default: new results/tost_h4_equivalence_<stamp>/). "
+            "Pass the matching-run dir to write in-place."
+        ),
+    )
     args = parser.parse_args(argv)
     run_protocol(
         load_protocol(args.protocol),
         matching_run=args.matching_run,
+        out=args.out,
     )
     return 0
 

@@ -358,6 +358,46 @@ def run_protocol(
     return run_dir
 
 
+def reanalyze_run_dir(run_dir: Path) -> Path:
+    """Rewrite App. C/D tables from existing ``episodes.csv`` (no simulator)."""
+    run_dir = Path(run_dir)
+    episode_path = run_dir / "episodes.csv"
+    if not episode_path.is_file():
+        raise SystemExit(f"No episodes.csv under {run_dir}")
+    episodes = pd.read_csv(episode_path)
+    tables = run_dir / "tables"
+    tables.mkdir(parents=True, exist_ok=True)
+    summary = summarize_vs_tau(episodes)
+    summary.to_csv(tables / "summary_vs_tau.csv", index=False)
+
+    protocol = ""
+    manifest_path = run_dir / "run_manifest.json"
+    if manifest_path.is_file():
+        try:
+            protocol = str(json.loads(manifest_path.read_text(encoding="utf-8")).get("protocol") or "")
+        except json.JSONDecodeError:
+            protocol = ""
+
+    name = run_dir.name.lower()
+    if protocol == "appendix_c_dense_tau":
+        want_knee, want_h1 = True, False
+    elif protocol == "appendix_d_dense_tau":
+        want_knee, want_h1 = False, True
+    else:
+        want_knee = (run_dir / "knee_decision.json").is_file() or "appendix_c" in name
+        want_h1 = (run_dir / "h1prime_decision.json").is_file() or "appendix_d" in name
+
+    if want_knee:
+        knee = score_knee(episodes)
+        write_json(tables / "knee_analysis.json", knee)
+        write_json(run_dir / "knee_decision.json", knee)
+    if want_h1:
+        h1prime = score_h1prime(episodes)
+        write_json(tables / "h1prime_analysis.json", h1prime)
+        write_json(run_dir / "h1prime_decision.json", h1prime)
+    return run_dir
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -376,7 +416,16 @@ def main(argv: list[str] | None = None) -> int:
             "Result is not a bit-identical historical replay."
         ),
     )
+    parser.add_argument(
+        "--from-episodes",
+        type=Path,
+        default=None,
+        help="Recompute tables from an existing run dir (episodes.csv); no simulator.",
+    )
     args = parser.parse_args(argv)
+    if args.from_episodes is not None:
+        reanalyze_run_dir(args.from_episodes)
+        return 0
     run_protocol(
         load_protocol(args.protocol),
         workers=max(1, args.workers),

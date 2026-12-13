@@ -78,9 +78,20 @@ horizon → clearance → qualitative. После H4 каталог matching-run
 подставляется автоматически. Отдельный блок:
 `python run_all.py --block <id>`.
 
-**Freeze, seed-файлы, CSV/манифесты, CLI confirmatory/H4 и пересчёт таблиц
-без ре-сима** — в [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
-Кратко: канон freeze 2026-12-13; все выходы прогонов — в `code/results/`.
+Пересчёт таблиц из сохранённых `episodes.csv` (без симулятора):
+
+```powershell
+python run_all.py --recompute
+python run_all.py --recompute --results-dir code\results\run_main_confirmatory_20261213_154913
+python run_all.py --recompute --matching-run code\results\h4_matched_20261213T124346Z
+```
+
+Confirmatory analysis и H4 TOST пишутся **in-place** в каталоги исходных
+CSV; App. C/D — через `dense_tau --from-episodes`. Подробности и канон CLI
+confirmatory (`--full --phase main --matching-cycle 3 --main-confirmatory`) —
+в [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
+Кратко: канон freeze 2026-12-13; все выходы прогонов — в `code/results/`;
+freeze-артефакты — в `code/freeze/`.
 
 ## Структура репозитория
 

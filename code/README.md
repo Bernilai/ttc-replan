@@ -31,8 +31,15 @@ python -m pytest -q
 python run_all.py --list
 python run_all.py --smoke --workers 2
 python run_all.py
+python run_all.py --recompute
 ```
 
+`--recompute` пересобирает таблицы из `episodes.csv` без симулятора
+(confirmatory → analysis in-place; H4 → TOST in-place в matching-run;
+App. C/D → `dense_tau --from-episodes`). Флаги: `--results-dir`,
+`--episodes`, `--matching-run` — см. [`../docs/REPRODUCIBILITY.md`](../docs/REPRODUCIBILITY.md).
+
 Результаты записываются в `code/results/<run_id>/` (каталог в `.gitignore` пакета).
+Замороженные периоды и gate: `freeze/` (см. [`freeze/SEEDS.md`](freeze/SEEDS.md)).
 
 Лицензия — корневой [`LICENSE`](../LICENSE) (MIT).
