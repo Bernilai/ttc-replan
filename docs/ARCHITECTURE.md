@@ -37,10 +37,14 @@ sensitivity, TOST, qualitative maps). Исходный код расположе
 | `tost_h4_equivalence.yaml` | TOST on H4 cells |
 | `qualitative_maps.yaml` | Scenario maps |
 
+Замороженные периоды / gate confirmatory и perception: `code/freeze/`
+(см. `code/freeze/SEEDS.md`). Seed-файлы и протоколы остаются в
+`code/configs/`.
+
 ## Поток данных
 
 ```text
-configs/protocols/*.yaml + seeds
+configs/protocols/*.yaml + seeds (+ freeze/ for confirmatory periods)
         │
         ▼
   protocol.load_protocol

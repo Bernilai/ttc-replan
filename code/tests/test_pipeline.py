@@ -314,7 +314,7 @@ def test_fourteen_wave3_passes_do_not_clear_automatic_main():
 def test_main_confirmatory_whitelist_is_the_named_wave3_passes():
     flags = json.loads(
         (
-            ROOT / "configs" / "frozen" / "main_confirmatory" / "analysis_flags.json"
+            ROOT / "freeze" / "main_confirmatory" / "analysis_flags.json"
         ).read_text(encoding="utf-8")
     )
     whitelist = main_confirmatory_whitelist(flags)
@@ -373,7 +373,7 @@ def test_main_confirmatory_prepare_copies_frozen_periods_and_blocks_full_main(tm
     assert len(whitelist) == 14
     assert meta["expected_episodes"] == 2800
     assert meta["periods_sha256"]
-    source = ROOT / "configs" / "frozen" / "main_confirmatory" / "calibration_periods.yaml"
+    source = ROOT / "freeze" / "main_confirmatory" / "calibration_periods.yaml"
     assert (tmp_path / "calibration_periods.yaml").read_bytes() == source.read_bytes()
     for scenario, tau in whitelist:
         assert periods[(scenario, float(tau))] > 0

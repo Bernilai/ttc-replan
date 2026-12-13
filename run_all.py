@@ -58,7 +58,7 @@ BLOCKS: list[dict[str, object]] = [
             ]
         ],
         "notes": (
-            "Frozen periods in configs/frozen/main_confirmatory/. "
+            "Frozen periods in freeze/main_confirmatory/. "
             "Requires --full --phase main (guard in experiment.py)."
         ),
     },

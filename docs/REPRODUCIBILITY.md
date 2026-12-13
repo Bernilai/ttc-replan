@@ -14,7 +14,8 @@
 | Калибровка / validation | `code/configs/seeds_*.txt`, wave2/wave3 | периоды PER и gate |
 
 Протоколы YAML: `code/configs/protocols/`. Замороженные периоды confirmatory:
-`code/configs/frozen/main_confirmatory/`.
+`code/freeze/main_confirmatory/`. SHA-пины seed и идентификатор freeze —
+в `code/freeze/SEEDS.md`.
 
 ## Где лежат CSV и манифесты
 

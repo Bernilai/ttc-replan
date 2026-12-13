@@ -11,6 +11,7 @@ Python-пакет замкнутого эксперимента по переп�
 | Документ | Содержание |
 |----------|------------|
 | [`../docs/REPRODUCIBILITY.md`](../docs/REPRODUCIBILITY.md) | Freeze, seeds, CSV, CLI, пересчёт без ре-сима |
+| [`freeze/SEEDS.md`](freeze/SEEDS.md) | SHA-пины seed и идентификатор freeze |
 | [`../docs/USAGE.md`](../docs/USAGE.md) | CLI, протоколы, конфиги |
 | [`../docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md) | Модули и поток данных |
 

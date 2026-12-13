@@ -85,7 +85,7 @@ python -m ttc_replan.plot_scenarios --protocol qualitative_maps
 | `--force-main` | Обход gate (несовместим с `--main-confirmatory`; только отладка) |
 
 Замороженные периоды и gate для main confirmatory:
-`code/configs/frozen/main_confirmatory/`.
+`code/freeze/main_confirmatory/`.
 
 ## Протоколы (YAML)
 
@@ -93,7 +93,7 @@ python -m ttc_replan.plot_scenarios --protocol qualitative_maps
 
 Дополнительные seeds: `seeds_h4_*.txt`, `seeds_h4_rematch_*.txt`,
 `seeds_clearance_match_*.txt`, `seeds_matching_wave{2,3}_*.txt`.
-Периоды perception: `code/configs/frozen/perception/periods.json`.
+Периоды perception: `code/freeze/perception/periods.json`.
 
 ## Анализ и графики
 
@@ -136,15 +136,15 @@ matching 0.95–1.05.
 
 ### Main confirmatory (H1–H3)
 
-`code/configs/frozen/main_confirmatory/`:
+`code/freeze/main_confirmatory/`:
 
 - `calibration_periods.yaml` — замороженные T_per
 - `validation_gate.json` — результат gate
 - `analysis_flags.json` — флаги анализа
 
 Периоды **не** пересчитываются по collision/success основного прогона.
-Идентификаторы freeze-прогонов и пересчёт таблиц без ре-сима —
-в [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+Идентификаторы freeze-прогонов, SHA seed и пересчёт таблиц без ре-сима —
+в [REPRODUCIBILITY.md](REPRODUCIBILITY.md) и `code/freeze/SEEDS.md`.
 
 ## Артефакты запуска
 

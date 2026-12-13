@@ -9,7 +9,7 @@ perception_hz: [5.0, 10.0, 20.0]
 seeds:
   file: configs/seeds_main.txt
   n: 100
-frozen_periods: configs/frozen/perception/periods.json
+frozen_periods: freeze/perception/periods.json
 simulation_config: configs/config.yaml
 # Article table 11 reports ET-only means; PER arms optional via include_per.
 include_per: false

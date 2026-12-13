@@ -18,7 +18,7 @@
 - Симулятор замкнутого контура с динамическими препятствиями и фиксированным планировщиком D\* Lite
 - Событийная (ET) политика по TTC и периодическая базовая линия PER-matched
 - Протоколы: H1–H3 main confirmatory, H4 matched, dense-\(\tau\), sensitivity, TOST, qualitative maps
-- Замороженные конфигурации и сиды в `code/configs/`
+- Протоколы и seed-файлы в `code/configs/`; freeze-артефакты в `code/freeze/`
 
 ## Установка
 
@@ -98,7 +98,8 @@ horizon → clearance → qualitative. После H4 каталог matching-run
 ├── docs/                   # USAGE, ARCHITECTURE, REPRODUCIBILITY
 └── code/                   # код (import: ttc_replan)
     ├── ttc_replan/         # Python-пакет
-    ├── configs/            # seeds, protocols, frozen periods
+    ├── configs/            # seeds, protocols, simulation config
+    ├── freeze/             # frozen periods, gate, SEEDS.md
     ├── tests/
     └── results/            # выходы прогонов (gitignore)
 ```

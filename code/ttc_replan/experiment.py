@@ -1535,7 +1535,7 @@ def _prepare_main_confirmatory(
     so this path cannot schedule the 24-cell main.
     """
 
-    main_confirmatory_dir = ROOT / "configs" / "frozen" / "main_confirmatory"
+    main_confirmatory_dir = ROOT / "freeze" / "main_confirmatory"
     periods_source = main_confirmatory_dir / "calibration_periods.yaml"
     flags_path = main_confirmatory_dir / "analysis_flags.json"
     gate_path = main_confirmatory_dir / "validation_gate.json"
@@ -1590,7 +1590,7 @@ def _prepare_main_confirmatory(
     }
     authorization = {
         "adopted": "main-confirmatory",
-        "amendment": "configs/frozen/main_confirmatory/MAIN_CONFIRMATORY_ADOPTED.md",
+        "amendment": "freeze/main_confirmatory/MAIN_CONFIRMATORY_ADOPTED.md",
         "full_main_blocked": True,
         "acceptance_band": [0.95, 1.05],
         "band_widened": False,
