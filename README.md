@@ -80,8 +80,7 @@ horizon → clearance → qualitative. После H4 каталог matching-run
 
 **Freeze, seed-файлы, CSV/манифесты, CLI confirmatory/H4 и пересчёт таблиц
 без ре-сима** — в [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
-Кратко: канон freeze 2026-12-13; эпизоды в `code/results/`; копии для ревью в
-`artifacts_teacher_review/`.
+Кратко: канон freeze 2026-12-13; все выходы прогонов — в `code/results/`.
 
 ## Структура репозитория
 
@@ -96,7 +95,7 @@ horizon → clearance → qualitative. После H4 каталог matching-run
 ├── Dockerfile
 ├── run_all.py              # публичная точка входа
 ├── .github/workflows/ci.yml
-├── docs/                   # USAGE, ARCHITECTURE
+├── docs/                   # USAGE, ARCHITECTURE, REPRODUCIBILITY
 └── code/                   # код (import: ttc_replan)
     ├── ttc_replan/         # Python-пакет
     ├── configs/            # seeds, protocols, frozen periods

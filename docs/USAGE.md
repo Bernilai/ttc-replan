@@ -98,8 +98,8 @@ python -m ttc_replan.plot_scenarios --protocol qualitative_maps
 ## Анализ и графики
 
 ```powershell
-python -m ttc_replan.analysis --episodes results/<run>/episodes.csv --out results/<run>
-python -m ttc_replan.analysis --results-dir results/<run> --out results/<run>
+python -m ttc_replan.analysis --episodes code\results\<run>\episodes.csv --out code\results\<run>
+python -m ttc_replan.analysis --results-dir code\results\<run> --out code\results\<run>
 ```
 
 Параметры: `--exploratory-adjustment {none,fdr_bh}`,
@@ -141,9 +141,10 @@ matching 0.95–1.05.
 - `calibration_periods.yaml` — замороженные T_per
 - `validation_gate.json` — результат gate
 - `analysis_flags.json` — флаги анализа
-- `MAIN_CONFIRMATORY_ADOPTED.md` — фиксация принятия 14-ячеечного прогона
 
 Периоды **не** пересчитываются по collision/success основного прогона.
+Идентификаторы freeze-прогонов и пересчёт таблиц без ре-сима —
+в [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
 
 ## Артефакты запуска
 

@@ -32,6 +32,6 @@ python run_all.py --smoke --workers 2
 python run_all.py
 ```
 
-Результаты записываются в `results/<run_id>/` (каталог в `.gitignore`).
+Результаты записываются в `code/results/<run_id>/` (каталог в `.gitignore` пакета).
 
 Лицензия — корневой [`LICENSE`](../LICENSE) (MIT).

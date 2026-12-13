@@ -1,8 +1,6 @@
 # Воспроизводимость эксперимента
 
 Канон freeze: **2026-12-13**. Цифры статьи и таблицы ниже привязаны к этому снимку прогонов.
-Подробный инвентарь и копии манифестов: `artifacts_teacher_review/`
-(см. `artifacts_teacher_review/INDEX.md`, `artifacts_teacher_review/manifests/`).
 
 Команды — из **корня репозитория** после `python -m pip install -e ".[dev]"`.
 При прямом вызове модулей без editable-install: `$env:PYTHONPATH = "code"` (PowerShell).
@@ -20,23 +18,18 @@
 
 ## Где лежат CSV и манифесты
 
-### Production-прогоны freeze (исходники)
+Выходы прогонов — только под `code/results/` (каталог в `.gitignore` пакета; локальные дампы не коммитятся).
 
-| Блок | Каталог |
-|------|---------|
+| Блок | Каталог (freeze 2026-12-13) |
+|------|-----------------------------|
 | Confirmatory H1–H3 | `code/results/run_main_confirmatory_20261213_154913/` |
 | H4 matching | `code/results/h4_matched_20261213T124346Z/` |
-| TOST H4 | `code/results/tost_h4_equivalence_20261213T124859Z/` (или рядом в manifests) |
+| TOST H4 | `code/results/tost_h4_equivalence_20261213T124859Z/` |
 | Прил. C | `code/results/appendix_c_dense_tau_20261213T131103Z/` |
 | Прил. D | `code/results/appendix_d_dense_tau_20261213T131123Z/` |
 
 В каждом run обычно есть `episodes.csv`, `run_manifest.json`, каталог `tables/`.
-
-### Копии для ревью / аудита
-
-`artifacts_teacher_review/manifests/` — копии манифестов и указатели на run id.
-Экспорт таблиц для статьи: `artifacts_teacher_review/tables_export/`.
-Цифры одним файлом: `artifacts_teacher_review/ЦИФРЫ_ДЛЯ_СТАТЬИ.md`.
+Указатель последнего matching/confirmatory run: `code/results/LATEST_RUN.txt`.
 
 ## CLI: confirmatory и H4
 
@@ -84,8 +77,8 @@ python -m ttc_replan.tost `
 | Табл. / блок | Откуда брать |
 |--------------|--------------|
 | Табл. 4–8 (H1–H3) | confirmatory `episodes.csv` → `ttc_replan.analysis` → `tables/summary_*`, `paper_summary` |
-| Табл. 9 (main transfer) | тот же confirmatory run + `matching_quality_main` / `artifacts_teacher_review/admission_confirmatory/` |
-| Табл. 10 (H4) | `h4_matched_…` + admission / TOST |
+| Табл. 9 (main transfer) | тот же confirmatory run: `matching_quality_main.csv` |
+| Табл. 10 (H4) | `h4_matched_…` + TOST `tost_h4_equivalence_…` |
 | Прил. C | `appendix_c_dense_tau_…/tables/summary_vs_tau.csv`, `knee_decision.json` |
 | Прил. D | `appendix_d_dense_tau_…/tables/summary_vs_tau.csv`, `h1prime_decision.json` |
 
